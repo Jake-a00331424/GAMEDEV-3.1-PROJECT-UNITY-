@@ -13,6 +13,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     private void Awake()
     {
+
         iconImage = transform.GetChild(0).GetComponent<Image>();
         amountTxt = transform.GetChild(1).GetComponent<TextMeshProUGUI>();
     }
@@ -75,11 +76,13 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void ClearSlot()
     {
+
         heldItem = null;
         itemAmount = 0;
         UpdateSlot();
     }
 
+    //check if holding an item
     public bool HasItem()
     {
         return heldItem != null;

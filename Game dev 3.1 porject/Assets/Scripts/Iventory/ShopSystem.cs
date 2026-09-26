@@ -1,8 +1,19 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ShopSystem : MonoBehaviour
 {
     bool playerDetection = false;
+    public Canvas shop;
+
+    public void Update()
+    {
+        if (playerDetection = true && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            shop.enabled = true;
+        }
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -15,6 +26,8 @@ public class ShopSystem : MonoBehaviour
     {
         playerDetection = false;
     }
+
+    
 
 }
 

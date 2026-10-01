@@ -11,6 +11,9 @@ namespace StarterAssets
 		public Vector2 move;
 		public Vector2 look;
 		public bool jump;
+
+		public bool interactionState;
+
 		public bool sprint;
 
 		[Header("Movement Settings")]
@@ -42,6 +45,13 @@ namespace StarterAssets
 		public void OnSprint(InputValue value)
 		{
 			SprintInput(value.isPressed);
+		}
+		public void OnInteract(InputValue value)
+		{
+			Debug.Log(value.isPressed);
+			interactionState = value.isPressed;
+			
+
 		}
 #endif
 

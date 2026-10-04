@@ -1,5 +1,7 @@
-using UnityEngine;
+using StarterAssets;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Inventory : MonoBehaviour
@@ -7,21 +9,25 @@ public class Inventory : MonoBehaviour
 
     public ItemSO potionGlass;
     public GameObject hotbarObj;
+    public GameObject shopButton;
+
     private List<Slot> hotbarSlots = new List<Slot>();
     private List<Slot> allSlots = new List<Slot>();
+    ButtonScipt glassBtn;
 
     private void Awake()
     {
         hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<Slot>());
 
         allSlots.AddRange(hotbarSlots);
+
     }
 
     void Update()
     {
         if (Keyboard.current.pKey.wasPressedThisFrame)
         {
-            AddItem(potionGlass, 4);
+            AddItem(potionGlass, 1);
         }
     }
 

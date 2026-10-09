@@ -11,9 +11,10 @@ public class Inventory : MonoBehaviour
     public GameObject hotbarObj;
     public GameObject shopButton;
 
-    private List<Slot> hotbarSlots = new List<Slot>();
-    private List<Slot> allSlots = new List<Slot>();
+    public List<Slot> hotbarSlots = new List<Slot>();
+    public List<Slot> allSlots = new List<Slot>();
     ButtonScipt glassBtn;
+
 
     private void Awake()
     {
@@ -25,9 +26,9 @@ public class Inventory : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current.pKey.wasPressedThisFrame)
+        foreach(Slot slot in hotbarSlots)
         {
-            AddItem(potionGlass, 1);
+            Debug.Log(slot.gameObject.name);
         }
     }
 

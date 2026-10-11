@@ -9510,6 +9510,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1460108894255211486, guid: fb119b8231dbc1e459fceca80ba8278a, type: 3}
   m_PrefabInstance: {fileID: 1478214553}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1895600092 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4062585122030080485, guid: fb119b8231dbc1e459fceca80ba8278a, type: 3}
+  m_PrefabInstance: {fileID: 1478214553}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1906466956
 GameObject:
   m_ObjectHideFlags: 0
@@ -10860,6 +10871,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a18b33fde9c64f4d8a7dfc1c30255e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  hbSlot1: {fileID: 1895600092}
 --- !u!4 &5397317764026538249 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5463972267126253145, guid: aeb02bc3f7a8e3849b73dd22e19a4de8, type: 3}

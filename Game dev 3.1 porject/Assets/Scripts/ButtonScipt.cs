@@ -8,6 +8,7 @@ public class ButtonScipt : MonoBehaviour
     Inventory inventory;
     public ItemSO potionGlass;
 
+
     private void Start()
     {
         inventory = hotbar.GetComponent<Inventory>();
@@ -16,6 +17,7 @@ public class ButtonScipt : MonoBehaviour
     {
         Debug.Log("Button clicked");
         inventory.AddItem(potionGlass, 1);
+
         
     }
 }

@@ -6441,6 +6441,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fb119b8231dbc1e459fceca80ba8278a, type: 3}
+--- !u!1 &1403926207
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1403926208}
+  m_Layer: 8
+  m_Name: PlayerHand
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1403926208
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403926207}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.724, y: -0.419, z: 0.482}
+  m_LocalScale: {x: 1.6099, y: 1.6099, z: 1.6099}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1763801638}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1434298636
 GameObject:
   m_ObjectHideFlags: 0
@@ -7333,6 +7364,17 @@ MonoBehaviour:
   m_Spacing: {x: 15, y: 15}
   m_Constraint: 1
   m_ConstraintCount: 6
+--- !u!114 &1582519814 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4062585122030080485, guid: fb119b8231dbc1e459fceca80ba8278a, type: 3}
+  m_PrefabInstance: {fileID: 4137284656222042171}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1619492725
 GameObject:
   m_ObjectHideFlags: 0
@@ -7865,6 +7907,11 @@ Transform:
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1460108894255211486, guid: fb119b8231dbc1e459fceca80ba8278a, type: 3}
   m_PrefabInstance: {fileID: 1305001275}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1763801638 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
+  m_PrefabInstance: {fileID: 60889539378096550}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1764214107
 GameObject:
@@ -10449,7 +10496,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 9005220659476430818, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1403926208}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2d3a85ecde41a8246a79669975912b74, type: 3}
 --- !u!1001 &352516758776179459
@@ -10871,7 +10921,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a18b33fde9c64f4d8a7dfc1c30255e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  inventory: {fileID: 1773732423}
+  handTransform: {fileID: 1403926208}
   hbSlot1: {fileID: 1895600092}
+  hbSlot2: {fileID: 1582519814}
 --- !u!4 &5397317764026538249 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5463972267126253145, guid: aeb02bc3f7a8e3849b73dd22e19a4de8, type: 3}

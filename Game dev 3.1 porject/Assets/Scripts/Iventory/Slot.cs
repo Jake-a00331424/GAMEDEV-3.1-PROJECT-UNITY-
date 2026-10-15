@@ -47,6 +47,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         else
         {
             iconImage.enabled = false;
+            iconImage.sprite = null;
             amountTxt.text = "";
 
         }

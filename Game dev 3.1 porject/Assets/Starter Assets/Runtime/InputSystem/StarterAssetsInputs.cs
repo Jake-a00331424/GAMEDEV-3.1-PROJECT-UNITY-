@@ -11,9 +11,7 @@ namespace StarterAssets
 		public Vector2 move;
 		public Vector2 look;
 		public bool jump;
-
 		public bool interactionState;
-
 		public bool sprint;
 
 		[Header("Movement Settings")]
@@ -22,6 +20,8 @@ namespace StarterAssets
 		[Header("Mouse Cursor Settings")]
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
+
+		
 
 #if ENABLE_INPUT_SYSTEM
 		public void OnMove(InputValue value)

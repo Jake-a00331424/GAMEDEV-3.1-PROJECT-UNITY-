@@ -117,4 +117,21 @@ public class InventoryManager : MonoBehaviour
             hbSlots[i].color = (i == currentSlotIndex) ? Color.gray : Color.white;
         }
     }
+
+    public Slot GetEquippedSlot()
+    {
+        if (inventory == null || currentSlotIndex < 0 || currentSlotIndex >= inventory.hotbarSlots.Count)
+        {
+            return null;
+        }
+        return inventory.hotbarSlots[currentSlotIndex];
+    }
+    public void RefereshHand()
+    {
+        int index = currentSlotIndex;
+        if( index >= 0)
+        {
+            EquipSlot(index);
+        }
+    }
 }

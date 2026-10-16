@@ -7,10 +7,10 @@ using UnityEngine.InputSystem;
 public class Inventory : MonoBehaviour
 {
 
-    public ItemSO potionGlass;
+    public List<ItemSO> items;
     public GameObject hotbarObj;
-    public GameObject shopButton;
 
+    public List<ButtonScipt> shop_buttons;
     public List<Slot> hotbarSlots = new List<Slot>();
     public List<Slot> allSlots = new List<Slot>();
     ButtonScipt glassBtn;

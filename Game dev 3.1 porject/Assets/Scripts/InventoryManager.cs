@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.EventSystems;
 
 
 
@@ -10,15 +11,11 @@ public class InventoryManager : MonoBehaviour
 {
     public Inventory inventory;
     public Transform handTransform;
-    public Image hbSlot1;
-    public Image hbSlot2;
+    public List<Image> hbSlots;
 
     private GameObject currentHandItem;
+    private int currentSlotIndex = -1;
 
-    public void Awake()
-    {
-
-    }
     public void OnHb1(InputValue value)
     {
 
@@ -26,8 +23,7 @@ public class InventoryManager : MonoBehaviour
         {
             return;
         }
-        EquipSlot(0);
-        
+        ToggleSlot(0);
     }
     public void OnHb2(InputValue value)
     {
@@ -35,7 +31,29 @@ public class InventoryManager : MonoBehaviour
         {
             return;
         }
-        EquipSlot(1);
+        ToggleSlot(1);
+    }
+    private void ToggleSlot(int slotIndex)
+    {
+        if(currentSlotIndex == slotIndex)
+        {
+            Unequip();
+            return;
+        }
+        EquipSlot(slotIndex);
+    }
+
+    private void Unequip()
+    {
+        if (currentHandItem != null)
+        {
+            Destroy(currentHandItem);
+            currentHandItem = null;
+        }
+
+        currentSlotIndex = -1;
+        UpdateHotbarVisuals();
+        Debug.Log("Unequipped");
     }
 
     private void EquipSlot(int slotIndex)
@@ -47,6 +65,7 @@ public class InventoryManager : MonoBehaviour
             Debug.LogWarning("Inventory or hotbar slot missing.");
             return;
         }
+        Unequip();
 
         Slot slot = inventory.hotbarSlots[slotIndex];
 
@@ -84,12 +103,18 @@ public class InventoryManager : MonoBehaviour
         currentHandItem.transform.localPosition = Vector3.zero;
         currentHandItem.transform.localRotation = Quaternion.identity;
 
-        if (hbSlot1 != null)
-        {
-            hbSlot1.color = Color.gray;
-        }
+        currentSlotIndex = slotIndex;
+        UpdateHotbarVisuals();
         
 
         Debug.Log("Equipped " + item.itemName);
+    }
+
+    private void UpdateHotbarVisuals()
+    {
+        for(int i = 0; i < hbSlots.Count; i++)
+        {
+            hbSlots[i].color = (i == currentSlotIndex) ? Color.gray : Color.white;
+        }
     }
 }

@@ -13,19 +13,29 @@ public class Well : MonoBehaviour
 
     private void Start()
     {
-
         inputs = player.GetComponent<StarterAssetsInputs>();
+        //subscribe to OnInteract
+        inputs.OnInteractPressed += HandleInteract;
+
     }
 
-    // Update is called once per frame
-    private void Update()
+    private void OnDestroy()
     {
-        if(!playerInRange || !inputs.interactionState)
+        //each subscribe (+=) should have a derstroy/unsub (-=)
+        if (inputs != null)
+            inputs.OnInteractPressed -= HandleInteract;
+    }
+
+    private void HandleInteract()
+    {
+        //check if well recieves interact press and check if the player is in range
+        Debug.Log("Well got interact. inRange = " + playerInRange);
+
+        if (!playerInRange)
         {
-            Debug.Log("WELL NO WORK");
             return;
         }
-        inputs.interactionState = false;
+        //if player is in range try fill the bucket 
         TryFillBucket();
     }
 

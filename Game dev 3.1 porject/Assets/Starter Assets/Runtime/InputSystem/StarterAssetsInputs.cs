@@ -20,11 +20,11 @@ namespace StarterAssets
 		[Header("Mouse Cursor Settings")]
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
+        public event System.Action OnInteractPressed;
 
-		
 
 #if ENABLE_INPUT_SYSTEM
-		public void OnMove(InputValue value)
+        public void OnMove(InputValue value)
 		{
 			MoveInput(value.Get<Vector2>());
 		}
@@ -48,11 +48,16 @@ namespace StarterAssets
 		}
 		public void OnInteract(InputValue value)
 		{
-			Debug.Log(value.isPressed);
-			interactionState = value.isPressed;
-			
+            interactionState = value.isPressed;
 
-		}
+            if (value.isPressed)
+            {
+				//send a notification to subscribers when e pressed ? means
+				//notifications is only sent to subscribers.
+				//event sub in Well Script
+                OnInteractPressed?.Invoke();
+            }
+        }
 #endif
 
 

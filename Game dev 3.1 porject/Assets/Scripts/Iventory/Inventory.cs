@@ -26,10 +26,7 @@ public class Inventory : MonoBehaviour
 
     void Update()
     {
-        foreach(Slot slot in hotbarSlots)
-        {
-            Debug.Log(slot.gameObject.name);
-        }
+        
     }
 
     public void AddItem(ItemSO itemToAdd, int amount)

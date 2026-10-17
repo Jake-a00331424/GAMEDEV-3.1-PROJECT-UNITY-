@@ -1,7 +1,9 @@
-using UnityEngine;
 using StarterAssets;
+using UnityEngine;
+
 public class Well : MonoBehaviour
 {
+    // Start is called once before the first execution of Update after the MonoBehaviour is create
     public GameObject player;
     public InventoryManager inventoryManager;
     public ItemSO emptyBucket;
@@ -11,24 +13,27 @@ public class Well : MonoBehaviour
 
     private void Start()
     {
+
         inputs = player.GetComponent<StarterAssetsInputs>();
     }
 
+    // Update is called once per frame
     private void Update()
     {
-        if(playerInRange && inputs.interactionState)
+        if(!playerInRange || !inputs.interactionState)
         {
-            inputs.interactionState = false;
-            TryFillBucket();
+            Debug.Log("WELL NO WORK");
+            return;
         }
-        return; 
+        inputs.interactionState = false;
+        TryFillBucket();
     }
 
     public void TryFillBucket()
     {
         Slot slot = inventoryManager.GetEquippedSlot();
 
-       if(slot == null || !slot.HasItem() || slot.GetItem() != emptyBucket)
+        if (slot == null || !slot.HasItem() || slot.GetItem() != emptyBucket)
         {
             Debug.Log("Hold an empty bucket to fill it.");
             return;
@@ -41,19 +46,20 @@ public class Well : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if(other.name != "Player")
+        if (other.name != "Player")
         {
             return;
         }
         playerInRange = true;
-        inputs.interactionState = false;
+        
 
     }
     private void OnTriggerExit(Collider other)
     {
-        if(other.name == "Player")
+
+        if (other.name == "Player")
         {
-            playerInRange = false; 
+            playerInRange = false;
         }
     }
 }

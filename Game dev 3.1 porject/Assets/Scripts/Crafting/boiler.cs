@@ -1,7 +1,8 @@
 using StarterAssets;
+using System.Collections;
 using UnityEngine;
 
-public class boiler : MonoBehaviour
+public class Boiler : MonoBehaviour
 {
     bool playerDetection = false;
     public Canvas boilerUI;
@@ -13,6 +14,12 @@ public class boiler : MonoBehaviour
     StarterAssetsInputs playerInputs;
 
     bool wasPressed;
+
+    public Slot waterSlot;
+
+    public ItemSO waterBucket;
+
+    private bool boiling; 
 
     void Start()
     {
@@ -28,7 +35,15 @@ public class boiler : MonoBehaviour
 
             if (playerDetection)
             {
-                SetBoilerOpen(!boilerUI.enabled);
+                bool opening = !boilerUI.enabled;
+
+                if (boiling && opening)
+                {
+                    Debug.Log("The boiler is busy.");
+                    return;
+                }
+
+                SetBoilerOpen(opening);
             }
         }
     }
@@ -62,4 +77,40 @@ public class boiler : MonoBehaviour
         playerDetection = false;
     }
 
+    private bool HasWaterBucket()
+    {
+        return waterSlot.HasItem() && waterSlot.GetItem() == waterBucket;
+    }
+
+    public void StartBoil()
+    {
+        Debug.Log("StartBoil() called");
+
+        if (boiling)
+        {
+            Debug.Log("Already boiling");
+            return;
+        }
+        if(!HasWaterBucket())
+        {
+            return;
+        }
+        StartCoroutine(BoilWater());
+    }
+    private IEnumerator BoilWater()
+    {
+        
+        if(!HasWaterBucket())
+        {
+            Debug.Log("no water bucket");
+        }
+        Debug.Log("timer running");
+        boiling = true;
+        boilerUI.enabled = false;
+        float boilTime = 10f;
+        yield return new WaitForSeconds(boilTime);
+        boiling = false;
+        Debug.Log("DONE BOILING!");
+
+    }
 }

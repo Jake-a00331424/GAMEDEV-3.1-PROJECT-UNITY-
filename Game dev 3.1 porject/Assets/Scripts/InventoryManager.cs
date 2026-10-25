@@ -134,4 +134,20 @@ public class InventoryManager : MonoBehaviour
             EquipSlot(index);
         }
     }
+    private void OnEnable()
+    {
+        Slot.AnySlotChanged += OnSlotsChanged;
+    }
+    private void OnDisable()
+    {
+        Slot.AnySlotChanged -= OnSlotsChanged;
+    }
+
+    private void OnSlotsChanged()
+    {
+        if(currentSlotIndex >= 0)
+        {
+            RefereshHand();
+        }
+    }
 }

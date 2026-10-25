@@ -1,38 +1,33 @@
 using StarterAssets;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class ShopSystem : MonoBehaviour
 {
-    bool playerDetection = false;
     public Canvas shop;
-
     public GameObject player;
 
-    public bool interactionState;
-
-    StarterAssetsInputs playerInputs;
-
-    bool wasPressed;
+    private StarterAssetsInputs playerInputs;
+    private bool playerDetection;
 
     void Start()
     {
         playerInputs = player.GetComponent<StarterAssetsInputs>();
-        shop.enabled = false; 
-
+        playerInputs.OnInteractPressed += HandleInteract;
+        shop.enabled = false;
     }
-    public void Update()
-    {
-        if (playerInputs.interactionState)
-        {
-            playerInputs.interactionState = false; 
 
-            if (playerDetection)
-            {
-                SetShopOpen(!shop.enabled);
-            }
-        }
+    void OnDestroy()
+    {
+        if (playerInputs != null)
+            playerInputs.OnInteractPressed -= HandleInteract;
+    }
+
+    void HandleInteract()
+    {
+        Debug.Log("Shop got interact. playerDetection = " + playerDetection);
+
+        if (!playerDetection) return;
+        SetShopOpen(!shop.enabled);
     }
 
     void SetShopOpen(bool open)
@@ -43,31 +38,20 @@ public class ShopSystem : MonoBehaviour
         Cursor.visible = open;
 
         playerInputs.cursorInputForLook = !open;
-        if(open)
-        {
-            playerInputs.look = Vector2.zero;
-        }
+        if (open) playerInputs.look = Vector2.zero;
     }
 
-    private void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other)
     {
-        if (other.name == "Player")
-        {
+        if (other.GetComponent<CharacterController>() != null)
             playerDetection = true;
-            
-        }
-        
     }
 
-    private void OnTriggerExit(Collider other)
+    void OnTriggerExit(Collider other)
     {
+        if (other.GetComponent<CharacterController>() == null) return;
+
         playerDetection = false;
+        if (shop.enabled) SetShopOpen(false);
     }
-
-
-    
-
 }
-
-  
-    

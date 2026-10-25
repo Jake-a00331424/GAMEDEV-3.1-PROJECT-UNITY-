@@ -3,13 +3,17 @@ using TMPro;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
+    IBeginDragHandler, IDragHandler, IEndDragHandler, IDropHandler
 {
+    public static event System.Action AnySlotChanged;
+
     public bool hovering;
     private ItemSO heldItem;
     private int itemAmount;
     private Image iconImage;
     private TextMeshProUGUI amountTxt;
+    private GameObject dragGhost;
 
     private void Awake()
     {
@@ -26,6 +30,11 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     public int GetAmount()
     {
         return itemAmount;
+    }
+
+    public bool HasItem()
+    {
+        return heldItem != null; 
     }
 
     public void SetItem(ItemSO item, int amount = 1)
@@ -51,6 +60,8 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             amountTxt.text = "";
 
         }
+
+        AnySlotChanged?.invoke();
     }
 
     public int AddAmount(int amountToAdd)
@@ -82,13 +93,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         itemAmount = 0;
         UpdateSlot();
     }
-
-    //check if holding an item
-    public bool HasItem()
-    {
-        return heldItem != null;
-    }
-
+    //dragging and dropping with cursor 
     public void OnPointerEnter(PointerEventData eventData)
     {
         hovering = true;
@@ -98,4 +103,16 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         hovering = false; 
     }
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        if (!HasItem())
+        {
+            return;
+        }
+
+        Canvas rootCanvas = GetComponentInParent<Canvas>().rootCanvas;
+        dragGhost = new GameObject("DragGhost", typeof(RectTransform), typeof(Image));
+    }
+
 }

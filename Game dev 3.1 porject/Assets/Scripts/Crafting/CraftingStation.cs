@@ -9,7 +9,7 @@ public class CraftingStation : MonoBehaviour
     public Slot outputSlot;
     public List<RecipieSO> recipes;
 
-    // Hook this up to the Craft button's OnClick
+    
     public void Craft()
     {
         ItemSO a = inputSlotA.GetItem();
@@ -28,7 +28,7 @@ public class CraftingStation : MonoBehaviour
             return;
         }
 
-        // Output slot must be empty, or hold the same item with room left
+        // Output slot must be empty or hold the same item with room left
         if (outputSlot.HasItem())
         {
             bool sameItem = outputSlot.GetItem() == recipe.result;

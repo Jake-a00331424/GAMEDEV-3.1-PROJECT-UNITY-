@@ -52,6 +52,8 @@ namespace StarterAssets
 
             if (value.isPressed)
             {
+				Debug.Log("Interact pressed");
+
 				//send a notification to subscribers when e pressed ? means
 				//notifications is only sent to subscribers.
 				//event sub in Well Script

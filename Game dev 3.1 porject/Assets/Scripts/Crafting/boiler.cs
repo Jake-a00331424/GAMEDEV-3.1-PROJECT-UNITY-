@@ -25,47 +25,46 @@ public class Boiler : MonoBehaviour
     {
         playerInputs = player.GetComponent<StarterAssetsInputs>();
         boilerUI.enabled = false;
+        playerInputs.OnInteractPressed += HandleInteract;
+
 
     }
     public void Update()
     {
-        if (playerInputs.interactionState)
-        {
-            playerInputs.interactionState = false;
+        
+    }
+    void HandleInteract()
+    {
+        Debug.Log("boiler got interact. playerDetection = " + playerDetection);
 
-            if (playerDetection)
-            {
-                bool opening = !boilerUI.enabled;
-
-                if (boiling && opening)
-                {
-                    Debug.Log("The boiler is busy.");
-                    return;
-                }
-
-                SetBoilerOpen(opening);
-            }
-        }
+        if (!playerDetection) return;
+        SetBoilerOpen(!boilerUI.enabled);
     }
 
     void SetBoilerOpen(bool open)
     {
-        boilerUI.enabled = open;
-
-        Cursor.lockState = open ? CursorLockMode.None : CursorLockMode.Locked;
-        Cursor.visible = open;
-
-        playerInputs.cursorInputForLook = !open;
-        if (open)
+        if(!boiling)
         {
-            playerInputs.look = Vector2.zero;
+            Debug.Log("opening boiler");
+            boilerUI.enabled = open;
+
+            Cursor.lockState = open ? CursorLockMode.None : CursorLockMode.Locked;
+            Cursor.visible = open;
+
+            playerInputs.cursorInputForLook = !open;
+            if (open)
+            {
+                playerInputs.look = Vector2.zero;
+            }
         }
+        
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.name == "Player")
         {
+            Debug.Log("player in boiler range"); 
             playerDetection = true;
 
         }

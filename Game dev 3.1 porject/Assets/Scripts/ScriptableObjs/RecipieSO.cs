@@ -6,7 +6,6 @@ public class RecipieSO : ScriptableObject
     public ItemSO waterPotion;
     public ItemSO ingredient;
 
-   
     public ItemSO result;
     public int resultAmnt = 1;
 

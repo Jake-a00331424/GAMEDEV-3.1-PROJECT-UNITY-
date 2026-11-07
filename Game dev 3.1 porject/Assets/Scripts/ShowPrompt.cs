@@ -8,6 +8,10 @@ public class ShowPrompt : MonoBehaviour
 {
     public Canvas TPrompt;
 
+    private void Start()
+    {
+        TPrompt.enabled = false;
+    }
     private void OnTriggerEnter(Collider Player)
     {
         TPrompt.enabled = true;

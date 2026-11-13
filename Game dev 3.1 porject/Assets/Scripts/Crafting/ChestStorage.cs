@@ -10,6 +10,7 @@ public class ChestStorage : MonoBehaviour
 
     private StarterAssetsInputs inputs;
     private bool playerDetection;
+    
     void Start()
     {
         inputs = player.GetComponent<StarterAssetsInputs>();

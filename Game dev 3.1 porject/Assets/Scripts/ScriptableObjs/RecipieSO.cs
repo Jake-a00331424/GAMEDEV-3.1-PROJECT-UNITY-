@@ -15,7 +15,7 @@ public class RecipieSO : ScriptableObject
 
     public bool Matches(ItemSO x, ItemSO y)
     {
-        return (x == waterPotion && y == waterPotion) ||
-               (x == ingredient && y == ingredient);
+        return (x == waterPotion && y == ingredient) ||
+               (x == ingredient && y == waterPotion);
     }
 }

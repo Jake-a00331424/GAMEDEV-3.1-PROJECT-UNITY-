@@ -89,7 +89,7 @@ public class Boiler : MonoBehaviour
         return waterSlot.HasItem() && waterSlot.GetItem() == waterBucket;
     }
 
-    public int maxGlassPerBoil = 5;
+    public int maxGlassPerBoil = 10;
 
     public void StartBoil()
     {

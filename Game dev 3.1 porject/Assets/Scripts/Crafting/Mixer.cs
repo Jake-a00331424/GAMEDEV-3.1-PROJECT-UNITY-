@@ -22,7 +22,7 @@ public class Mixer : MonoBehaviour
     public float mixTime = 10f;
     private bool mixing;
     public List<RecipieSO> recipies;
-    public int maxPerMix = 5;
+    public int maxPerMix = 10;
     private StarterAssetsInputs inputs;
     private bool playerInRange;
 
@@ -31,7 +31,7 @@ public class Mixer : MonoBehaviour
         playerInputs = player.GetComponent<StarterAssetsInputs>();
         mixingUI.enabled = false;
         playerInputs.OnInteractPressed += HandleInteract;
-        
+        clockImage.enabled = false;
     }
     public void Update()
     {
@@ -98,6 +98,9 @@ public class Mixer : MonoBehaviour
             return;
         }
 
+        Debug.Log("Slots: " + waterPotionSlot.GetItem().name + " + " + ingredientSlot.GetItem().name
+            + " RECIPIES IN LIST: " + recipies.Count);
+
         RecipieSO recipie = recipies.Find(r => r.Matches(waterPotionSlot.GetItem(), ingredientSlot.GetItem()));
         if (recipie == null)
         {
@@ -117,7 +120,7 @@ public class Mixer : MonoBehaviour
         int inOutput = outputSlot.HasItem() ? outputSlot.GetAmount() : 0;
         if (inOutput + produced > recipie.result.maxStackSize)
         {
-            Debug.Log("Not enough room in output slot");
+            Debug.Log("Not enough room in output slot in output: " + inOutput + ", producing: " + produced + ", " + recipie.result.name + " max stack: " + recipie.result.maxStackSize);
             return;
         }
         StartCoroutine(MixPotion(recipie, batch, produced));
@@ -125,6 +128,7 @@ public class Mixer : MonoBehaviour
 
     private IEnumerator MixPotion(RecipieSO recipie, int batch, int produced)
     {
+        mixing = true;
         waterPotionSlot.RemoveAmount(batch);
         ingredientSlot.RemoveAmount(batch);
 

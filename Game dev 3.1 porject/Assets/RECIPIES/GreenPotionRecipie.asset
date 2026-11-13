@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RecipieSO
   waterPotion: {fileID: 11400000, guid: 34b86ad97723b074f9b1b74f263b3847, type: 2}
   ingredient: {fileID: 11400000, guid: 74d00541042bd81459987b376c41350f, type: 2}
-  result: {fileID: 11400000, guid: 74d00541042bd81459987b376c41350f, type: 2}
+  result: {fileID: 11400000, guid: c919266cee8a7584bb37fc2c6d280815, type: 2}
   resultAmnt: 1
   leftover: {fileID: 11400000, guid: 34b86ad97723b074f9b1b74f263b3847, type: 2}
-  leftoverAmnt: 1
+  leftoverAmnt: 0

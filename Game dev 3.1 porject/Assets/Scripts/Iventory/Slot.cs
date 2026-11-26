@@ -15,6 +15,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
     private Image iconImage;
     private TextMeshProUGUI amountTxt;
     private GameObject dragGhost;
+    public bool startHidden = true;
 
     private void Awake()
     {
@@ -25,6 +26,12 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
         }
         iconImage = transform.GetChild(0).GetComponent<Image>();
         amountTxt = transform.GetChild(1).GetComponent<TextMeshProUGUI>();
+
+        if(startHidden)
+        {
+            iconImage.enabled = false;
+            amountTxt.text = "";
+        }
     }
 
     public ItemSO GetItem()

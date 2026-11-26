@@ -13,6 +13,7 @@ public class InventoryManager : MonoBehaviour
     public Transform handTransform;
     public List<Image> hbSlots;
 
+    public int playerMoney = 100;
     private GameObject currentHandItem;
     private int currentSlotIndex = -1;
 

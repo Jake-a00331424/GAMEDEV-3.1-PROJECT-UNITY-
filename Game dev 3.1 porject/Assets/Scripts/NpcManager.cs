@@ -6,9 +6,19 @@ public class NpcManager : MonoBehaviour
 {
     public List<GameObject> npcs;
 
-    // Update is called once per frame
-    void Update()
+    void Start()
     {
-        
+        HideAllNpcs();
+    }
+
+    public void HideAllNpcs()
+    {
+        foreach(GameObject npc in npcs)
+        {
+            if(npc != null)
+            {
+                npc.SetActive(false);
+            }
+        }
     }
 }

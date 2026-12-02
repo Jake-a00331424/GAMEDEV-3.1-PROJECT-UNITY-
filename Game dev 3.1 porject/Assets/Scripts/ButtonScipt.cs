@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using StarterAssets;
 using System.Collections.Generic;
+using System.ComponentModel;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +15,7 @@ public class ButtonScipt : MonoBehaviour
 
     public GameObject player;
     InventoryManager invMan;
+    public TMP_Text money;
 
 
     private void Start()
@@ -28,7 +31,9 @@ public class ButtonScipt : MonoBehaviour
             Debug.Log("Button clicked");
             inventory.AddItem(item, 1);
             invMan.playerMoney -= itemPrice;
-            Debug.Log("Player money is now: " + invMan.playerMoney);
+            Debug.Log("ITEM PRICE: " + itemPrice + " - " + invMan.playerMoney);
+
+            
         }
         else
         {

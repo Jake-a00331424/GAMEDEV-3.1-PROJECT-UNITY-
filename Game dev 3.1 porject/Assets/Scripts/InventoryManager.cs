@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.EventSystems;
+using TMPro;
 
 
 
@@ -14,6 +15,7 @@ public class InventoryManager : MonoBehaviour
     public List<Image> hbSlots;
 
     public int playerMoney = 100;
+    public TMP_Text moneyUI;
     private GameObject currentHandItem;
     private int currentSlotIndex = -1;
 

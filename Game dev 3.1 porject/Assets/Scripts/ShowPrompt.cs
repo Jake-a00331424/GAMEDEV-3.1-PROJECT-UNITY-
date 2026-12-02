@@ -1,12 +1,17 @@
-using UnityEngine;
+using StarterAssets;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 
 public class ShowPrompt : MonoBehaviour
 {
     public Canvas TPrompt;
+
+
+    public GameObject player;
 
     private void Start()
     {
@@ -21,5 +26,6 @@ public class ShowPrompt : MonoBehaviour
     {
         TPrompt.enabled = false;
     }
+
 
 }

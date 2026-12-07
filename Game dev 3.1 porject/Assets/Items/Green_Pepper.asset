@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ec3a4917cabc77498403c46127bfd26, type: 3}
   m_Name: Green_Pepper
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  sellPrice: 0
   itemName: Green_Pepper
   icon: {fileID: 21300000, guid: 28de9f64e716e374f8807889cac3cffe, type: 3}
   maxStackSize: 10

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ec3a4917cabc77498403c46127bfd26, type: 3}
   m_Name: Peach
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  sellPrice: 0
   itemName: Peach
   icon: {fileID: -6182139567355005811, guid: b6fcdd1476f291d4db16f1f1755cd88f, type: 3}
   maxStackSize: 5

@@ -642,8 +642,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   hotbar: {fileID: 1773732421}
   item: {fileID: 11400000, guid: e871191c10e91c2449dbde3de98af2ac, type: 2}
-  itemPrice: 0
-  player: {fileID: 0}
+  itemPrice: 15
+  player: {fileID: 134556139}
+  money: {fileID: 62382415}
 --- !u!114 &27630045
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -994,8 +995,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   hotbar: {fileID: 1773732421}
   item: {fileID: 11400000, guid: bac8869dc43f827449de587e0c842943, type: 2}
-  itemPrice: 0
-  player: {fileID: 0}
+  itemPrice: 10
+  player: {fileID: 134556139}
+  money: {fileID: 62382415}
 --- !u!114 &40699056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1324,7 +1326,7 @@ GameObject:
   - component: {fileID: 50556873}
   - component: {fileID: 50556872}
   - component: {fileID: 50556871}
-  - component: {fileID: 50556870}
+  - component: {fileID: 50556874}
   m_Layer: 0
   m_Name: DetectPlayer
   m_TagString: Untagged
@@ -1348,20 +1350,6 @@ Transform:
   - {fileID: 338733645}
   m_Father: {fileID: 42082613}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &50556870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 50556867}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d41558ff7d4fd143ab04628ee5daead, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  TPrompt: {fileID: 338733648}
-  player: {fileID: 0}
 --- !u!135 &50556871
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -1440,6 +1428,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 50556867}
   m_Mesh: {fileID: 0}
+--- !u!114 &50556874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 50556867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a08c81b57db4a46bc63bd99dde9ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowNpcUI
+  TPrompt: {fileID: 338733648}
+  playerDetected: 0
+  ui: {fileID: 1256031985}
+  player: {fileID: 134556139}
 --- !u!1 &56142896
 GameObject:
   m_ObjectHideFlags: 0
@@ -1669,6 +1673,158 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 61887425}
+  m_CullTransparentMesh: 1
+--- !u!1 &62382412
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 62382413}
+  - component: {fileID: 62382416}
+  - component: {fileID: 62382415}
+  - component: {fileID: 62382414}
+  m_Layer: 0
+  m_Name: MonetTxt
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &62382413
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62382412}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1282901454}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -390.1, y: 240.5}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &62382414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62382412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 428a863312dda704ba781f11d53ef729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoneyText
+  invMan: {fileID: 5393215579111688478}
+  moneyText: {fileID: 62382415}
+--- !u!114 &62382415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62382412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 'Money: '
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 36
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &62382416
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62382412}
   m_CullTransparentMesh: 1
 --- !u!1 &68815047
 GameObject:
@@ -3026,8 +3182,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   hotbar: {fileID: 1773732421}
   item: {fileID: 11400000, guid: 3e31f5575b2c09f4bab2f81be95c9551, type: 2}
-  itemPrice: 0
-  player: {fileID: 0}
+  itemPrice: 10
+  player: {fileID: 134556139}
+  money: {fileID: 62382415}
 --- !u!114 &127876313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3139,8 +3296,7 @@ GameObject:
   - component: {fileID: 136313739}
   - component: {fileID: 136313738}
   - component: {fileID: 136313737}
-  - component: {fileID: 136313736}
-  - component: {fileID: 136313735}
+  - component: {fileID: 136313740}
   m_Layer: 0
   m_Name: DetectPlayer
   m_TagString: Untagged
@@ -3164,34 +3320,6 @@ Transform:
   - {fileID: 374598097}
   m_Father: {fileID: 1597600570}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &136313735
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 136313733}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca44f36405abbc248abf6079a726d632, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShopSystem
-  shop: {fileID: 1488902691}
-  player: {fileID: 134556139}
---- !u!114 &136313736
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 136313733}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d41558ff7d4fd143ab04628ee5daead, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  TPrompt: {fileID: 374598100}
-  player: {fileID: 0}
 --- !u!135 &136313737
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -3270,6 +3398,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 136313733}
   m_Mesh: {fileID: 0}
+--- !u!114 &136313740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 136313733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a08c81b57db4a46bc63bd99dde9ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowNpcUI
+  TPrompt: {fileID: 374598100}
+  playerDetected: 0
+  ui: {fileID: 1495439805}
+  player: {fileID: 134556139}
 --- !u!1 &138936698
 GameObject:
   m_ObjectHideFlags: 0
@@ -3937,13 +4081,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 1621406163}
   slots:
   - {fileID: 1635342752}
   - {fileID: 2123741495}
   - {fileID: 1509654425}
-  slot2: {fileID: 0}
-  slot3: {fileID: 0}
   payAmnt: 55
 --- !u!1 &176457366
 GameObject:
@@ -4099,7 +4243,7 @@ GameObject:
   - component: {fileID: 183258165}
   - component: {fileID: 183258164}
   - component: {fileID: 183258163}
-  - component: {fileID: 183258162}
+  - component: {fileID: 183258166}
   m_Layer: 0
   m_Name: DetectPlayer
   m_TagString: Untagged
@@ -4123,20 +4267,6 @@ Transform:
   - {fileID: 1890991424}
   m_Father: {fileID: 751632065}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &183258162
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 183258159}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d41558ff7d4fd143ab04628ee5daead, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  TPrompt: {fileID: 1890991427}
-  player: {fileID: 0}
 --- !u!135 &183258163
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -4215,6 +4345,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 183258159}
   m_Mesh: {fileID: 0}
+--- !u!114 &183258166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183258159}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a08c81b57db4a46bc63bd99dde9ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowNpcUI
+  TPrompt: {fileID: 1890991427}
+  playerDetected: 0
+  ui: {fileID: 2051099855}
+  player: {fileID: 134556139}
 --- !u!1 &186442554
 GameObject:
   m_ObjectHideFlags: 0
@@ -9475,13 +9621,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 1597600572}
   slots:
   - {fileID: 1635342752}
   - {fileID: 2123741495}
   - {fileID: 1509654425}
-  slot2: {fileID: 0}
-  slot3: {fileID: 0}
   payAmnt: 55
 --- !u!1 &448357363
 GameObject:
@@ -10213,13 +10359,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 726518826}
   slots:
   - {fileID: 1635342752}
   - {fileID: 2123741495}
   - {fileID: 1509654425}
-  slot2: {fileID: 0}
-  slot3: {fileID: 0}
   payAmnt: 55
 --- !u!1 &472446355
 GameObject:
@@ -10976,8 +11122,7 @@ GameObject:
   - component: {fileID: 492989829}
   - component: {fileID: 492989828}
   - component: {fileID: 492989827}
-  - component: {fileID: 492989826}
-  - component: {fileID: 492989825}
+  - component: {fileID: 492989830}
   m_Layer: 0
   m_Name: DetectPlayer
   m_TagString: Untagged
@@ -11001,34 +11146,6 @@ Transform:
   - {fileID: 1420542649}
   m_Father: {fileID: 2078059812}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &492989825
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 492989823}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca44f36405abbc248abf6079a726d632, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShopSystem
-  shop: {fileID: 1488902691}
-  player: {fileID: 134556139}
---- !u!114 &492989826
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 492989823}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d41558ff7d4fd143ab04628ee5daead, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  TPrompt: {fileID: 1420542652}
-  player: {fileID: 0}
 --- !u!135 &492989827
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -11107,6 +11224,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 492989823}
   m_Mesh: {fileID: 0}
+--- !u!114 &492989830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492989823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a08c81b57db4a46bc63bd99dde9ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowNpcUI
+  TPrompt: {fileID: 1420542652}
+  playerDetected: 0
+  ui: {fileID: 521245664}
+  player: {fileID: 134556139}
 --- !u!1 &502488890
 GameObject:
   m_ObjectHideFlags: 0
@@ -11705,6 +11838,7 @@ Transform:
   - {fileID: 1132659133}
   - {fileID: 1526685146}
   - {fileID: 1903822400}
+  - {fileID: 1282901454}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &539339060
@@ -13014,7 +13148,7 @@ GameObject:
   - component: {fileID: 582221706}
   - component: {fileID: 582221705}
   - component: {fileID: 582221704}
-  - component: {fileID: 582221703}
+  - component: {fileID: 582221707}
   m_Layer: 0
   m_Name: DetectPlayer
   m_TagString: Untagged
@@ -13038,20 +13172,6 @@ Transform:
   - {fileID: 1630531141}
   m_Father: {fileID: 12320267}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &582221703
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 582221700}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d41558ff7d4fd143ab04628ee5daead, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  TPrompt: {fileID: 1630531144}
-  player: {fileID: 0}
 --- !u!135 &582221704
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -13130,6 +13250,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 582221700}
   m_Mesh: {fileID: 0}
+--- !u!114 &582221707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 582221700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a08c81b57db4a46bc63bd99dde9ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowNpcUI
+  TPrompt: {fileID: 1630531144}
+  playerDetected: 0
+  ui: {fileID: 120376307}
+  player: {fileID: 134556139}
 --- !u!1 &582653462
 GameObject:
   m_ObjectHideFlags: 0
@@ -13354,8 +13490,8 @@ GameObject:
   - component: {fileID: 592956962}
   - component: {fileID: 592956961}
   - component: {fileID: 592956960}
-  - component: {fileID: 592956959}
   - component: {fileID: 592956958}
+  - component: {fileID: 592956963}
   m_Layer: 0
   m_Name: DetectPlayer
   m_TagString: Untagged
@@ -13393,20 +13529,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopSystem
   shop: {fileID: 1488902691}
   player: {fileID: 134556139}
---- !u!114 &592956959
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 592956956}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d41558ff7d4fd143ab04628ee5daead, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  TPrompt: {fileID: 283049196}
-  player: {fileID: 0}
 --- !u!135 &592956960
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -13485,6 +13607,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 592956956}
   m_Mesh: {fileID: 0}
+--- !u!114 &592956963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592956956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a08c81b57db4a46bc63bd99dde9ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowNpcUI
+  TPrompt: {fileID: 283049196}
+  playerDetected: 0
+  ui: {fileID: 100049778}
+  player: {fileID: 134556139}
 --- !u!1 &600999880
 GameObject:
   m_ObjectHideFlags: 0
@@ -15218,13 +15356,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 914278981}
   slots:
   - {fileID: 876072607}
   - {fileID: 2114871244}
   - {fileID: 1713247959}
-  slot2: {fileID: 2114871244}
-  slot3: {fileID: 1713247959}
   payAmnt: 0
 --- !u!1 &659179701
 GameObject:
@@ -16745,7 +16883,8 @@ MonoBehaviour:
   hotbar: {fileID: 1773732421}
   item: {fileID: 0}
   itemPrice: 0
-  player: {fileID: 0}
+  player: {fileID: 134556139}
+  money: {fileID: 0}
 --- !u!1 &762036043
 GameObject:
   m_ObjectHideFlags: 0
@@ -16937,8 +17076,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   hotbar: {fileID: 1773732421}
   item: {fileID: 11400000, guid: 57acb6d44d371bb4f928dee56da050e6, type: 2}
-  itemPrice: 0
-  player: {fileID: 0}
+  itemPrice: 20
+  player: {fileID: 134556139}
+  money: {fileID: 62382415}
 --- !u!114 &768634079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17254,13 +17394,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 751632067}
   slots:
   - {fileID: 1635342752}
   - {fileID: 2123741495}
   - {fileID: 1509654425}
-  slot2: {fileID: 0}
-  slot3: {fileID: 0}
   payAmnt: 55
 --- !u!1 &790867204
 GameObject:
@@ -17760,7 +17900,7 @@ GameObject:
   - component: {fileID: 800638450}
   - component: {fileID: 800638449}
   - component: {fileID: 800638448}
-  - component: {fileID: 800638447}
+  - component: {fileID: 800638451}
   m_Layer: 0
   m_Name: DetectPlayer
   m_TagString: Untagged
@@ -17784,20 +17924,6 @@ Transform:
   - {fileID: 1250026311}
   m_Father: {fileID: 1621406161}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &800638447
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 800638444}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d41558ff7d4fd143ab04628ee5daead, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  TPrompt: {fileID: 1250026314}
-  player: {fileID: 0}
 --- !u!135 &800638448
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -17876,6 +18002,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 800638444}
   m_Mesh: {fileID: 0}
+--- !u!114 &800638451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800638444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a08c81b57db4a46bc63bd99dde9ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowNpcUI
+  TPrompt: {fileID: 1250026314}
+  playerDetected: 0
+  ui: {fileID: 1058042196}
+  player: {fileID: 134556139}
 --- !u!1 &802582663
 GameObject:
   m_ObjectHideFlags: 0
@@ -18496,13 +18638,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 919865213}
   slots:
   - {fileID: 1635342752}
   - {fileID: 2123741495}
   - {fileID: 1509654425}
-  slot2: {fileID: 0}
-  slot3: {fileID: 0}
   payAmnt: 55
 --- !u!1 &852641729
 GameObject:
@@ -18909,13 +19051,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 1552534219}
   slots:
   - {fileID: 1635342752}
   - {fileID: 2123741495}
   - {fileID: 1509654425}
-  slot2: {fileID: 0}
-  slot3: {fileID: 0}
   payAmnt: 55
 --- !u!1 &867314999
 GameObject:
@@ -19063,13 +19205,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 1409091179}
   slots:
   - {fileID: 1635342752}
   - {fileID: 2123741495}
   - {fileID: 1509654425}
-  slot2: {fileID: 0}
-  slot3: {fileID: 0}
   payAmnt: 55
 --- !u!1001 &870967757
 PrefabInstance:
@@ -20539,8 +20681,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   hotbar: {fileID: 1773732421}
   item: {fileID: 11400000, guid: 74d00541042bd81459987b376c41350f, type: 2}
-  itemPrice: 0
-  player: {fileID: 0}
+  itemPrice: 15
+  player: {fileID: 134556139}
+  money: {fileID: 62382415}
 --- !u!114 &910873808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27070,7 +27213,7 @@ GameObject:
   - component: {fileID: 1257398866}
   - component: {fileID: 1257398865}
   - component: {fileID: 1257398864}
-  - component: {fileID: 1257398863}
+  - component: {fileID: 1257398867}
   m_Layer: 0
   m_Name: DetectPlayer
   m_TagString: Untagged
@@ -27094,20 +27237,6 @@ Transform:
   - {fileID: 1017404294}
   m_Father: {fileID: 639187927}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1257398863
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1257398860}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d41558ff7d4fd143ab04628ee5daead, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  TPrompt: {fileID: 1017404297}
-  player: {fileID: 0}
 --- !u!135 &1257398864
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -27186,6 +27315,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1257398860}
   m_Mesh: {fileID: 0}
+--- !u!114 &1257398867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1257398860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a08c81b57db4a46bc63bd99dde9ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowNpcUI
+  TPrompt: {fileID: 1017404297}
+  playerDetected: 0
+  ui: {fileID: 1857042423}
+  player: {fileID: 134556139}
 --- !u!1 &1262469609
 GameObject:
   m_ObjectHideFlags: 0
@@ -28349,6 +28494,108 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1275551194}
   m_CullTransparentMesh: 1
+--- !u!1 &1282901453
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1282901454}
+  - component: {fileID: 1282901457}
+  - component: {fileID: 1282901456}
+  - component: {fileID: 1282901455}
+  m_Layer: 0
+  m_Name: MoneyCanv
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1282901454
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282901453}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 62382413}
+  m_Father: {fileID: 535540234}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!114 &1282901455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282901453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &1282901456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282901453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &1282901457
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1282901453}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1 &1289275471
 GameObject:
   m_ObjectHideFlags: 0
@@ -37211,13 +37458,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 577129345}
   slots:
   - {fileID: 1635342752}
   - {fileID: 2123741495}
   - {fileID: 1509654425}
-  slot2: {fileID: 0}
-  slot3: {fileID: 0}
   payAmnt: 55
 --- !u!4 &1621406161 stripped
 Transform:
@@ -38272,13 +38519,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 2078059814}
   slots:
   - {fileID: 1635342752}
   - {fileID: 2123741495}
   - {fileID: 1509654425}
-  slot2: {fileID: 0}
-  slot3: {fileID: 0}
   payAmnt: 55
 --- !u!1 &1669319365
 GameObject:
@@ -38945,13 +39192,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 1864417311}
   slots:
   - {fileID: 1635342752}
   - {fileID: 2123741495}
   - {fileID: 1509654425}
-  slot2: {fileID: 0}
-  slot3: {fileID: 0}
   payAmnt: 55
 --- !u!1001 &1683804581
 PrefabInstance:
@@ -41914,13 +42161,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 757385544}
   slots:
   - {fileID: 1635342752}
   - {fileID: 2123741495}
   - {fileID: 1509654425}
-  slot2: {fileID: 0}
-  slot3: {fileID: 0}
   payAmnt: 55
 --- !u!1 &1810785645
 GameObject:
@@ -41934,8 +42181,8 @@ GameObject:
   - component: {fileID: 1810785651}
   - component: {fileID: 1810785650}
   - component: {fileID: 1810785649}
-  - component: {fileID: 1810785648}
   - component: {fileID: 1810785647}
+  - component: {fileID: 1810785652}
   m_Layer: 0
   m_Name: DetectPlayer
   m_TagString: Untagged
@@ -41973,20 +42220,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopSystem
   shop: {fileID: 1488902691}
   player: {fileID: 134556139}
---- !u!114 &1810785648
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1810785645}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d41558ff7d4fd143ab04628ee5daead, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  TPrompt: {fileID: 1630549416}
-  player: {fileID: 0}
 --- !u!135 &1810785649
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -42065,6 +42298,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1810785645}
   m_Mesh: {fileID: 0}
+--- !u!114 &1810785652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1810785645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a08c81b57db4a46bc63bd99dde9ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowNpcUI
+  TPrompt: {fileID: 1630549416}
+  playerDetected: 0
+  ui: {fileID: 1294755254}
+  player: {fileID: 134556139}
 --- !u!1 &1817147445
 GameObject:
   m_ObjectHideFlags: 0
@@ -44831,7 +45080,7 @@ GameObject:
   - component: {fileID: 1955589437}
   - component: {fileID: 1955589436}
   - component: {fileID: 1955589435}
-  - component: {fileID: 1955589434}
+  - component: {fileID: 1955589438}
   m_Layer: 0
   m_Name: DetectPlayer
   m_TagString: Untagged
@@ -44855,20 +45104,6 @@ Transform:
   - {fileID: 881422994}
   m_Father: {fileID: 407645435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1955589434
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1955589431}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d41558ff7d4fd143ab04628ee5daead, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  TPrompt: {fileID: 881422997}
-  player: {fileID: 0}
 --- !u!135 &1955589435
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -44947,6 +45182,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1955589431}
   m_Mesh: {fileID: 0}
+--- !u!114 &1955589438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1955589431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a08c81b57db4a46bc63bd99dde9ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowNpcUI
+  TPrompt: {fileID: 881422997}
+  playerDetected: 0
+  ui: {fileID: 1116502378}
+  player: {fileID: 134556139}
 --- !u!1 &1959548946
 GameObject:
   m_ObjectHideFlags: 0
@@ -44959,8 +45210,7 @@ GameObject:
   - component: {fileID: 1959548952}
   - component: {fileID: 1959548951}
   - component: {fileID: 1959548950}
-  - component: {fileID: 1959548949}
-  - component: {fileID: 1959548948}
+  - component: {fileID: 1959548953}
   m_Layer: 0
   m_Name: DetectPlayer
   m_TagString: Untagged
@@ -44984,34 +45234,6 @@ Transform:
   - {fileID: 718865554}
   m_Father: {fileID: 351551519}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1959548948
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1959548946}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca44f36405abbc248abf6079a726d632, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShopSystem
-  shop: {fileID: 1488902691}
-  player: {fileID: 134556139}
---- !u!114 &1959548949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1959548946}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d41558ff7d4fd143ab04628ee5daead, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  TPrompt: {fileID: 718865557}
-  player: {fileID: 0}
 --- !u!135 &1959548950
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -45090,6 +45312,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1959548946}
   m_Mesh: {fileID: 0}
+--- !u!114 &1959548953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1959548946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a08c81b57db4a46bc63bd99dde9ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowNpcUI
+  TPrompt: {fileID: 718865557}
+  playerDetected: 0
+  ui: {fileID: 78923236}
+  player: {fileID: 134556139}
 --- !u!1 &1963915249
 GameObject:
   m_ObjectHideFlags: 0
@@ -46484,8 +46722,8 @@ GameObject:
   - component: {fileID: 1999741339}
   - component: {fileID: 1999741338}
   - component: {fileID: 1999741337}
-  - component: {fileID: 1999741336}
   - component: {fileID: 1999741335}
+  - component: {fileID: 1999741340}
   m_Layer: 0
   m_Name: DetectPlayer
   m_TagString: Untagged
@@ -46523,20 +46761,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopSystem
   shop: {fileID: 1488902691}
   player: {fileID: 134556139}
---- !u!114 &1999741336
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1999741333}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d41558ff7d4fd143ab04628ee5daead, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  TPrompt: {fileID: 1478242459}
-  player: {fileID: 0}
 --- !u!135 &1999741337
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -46615,6 +46839,22 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1999741333}
   m_Mesh: {fileID: 0}
+--- !u!114 &1999741340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999741333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a08c81b57db4a46bc63bd99dde9ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShowNpcUI
+  TPrompt: {fileID: 1478242459}
+  playerDetected: 0
+  ui: {fileID: 1058042196}
+  player: {fileID: 134556139}
 --- !u!1 &2006988546
 GameObject:
   m_ObjectHideFlags: 0
@@ -48486,13 +48726,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce198c1f3f02cf944883e92c882425c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Buy
+  todo: {fileID: 0}
   player: {fileID: 134556139}
+  npc: {fileID: 1460908751}
   slots:
   - {fileID: 1635342752}
   - {fileID: 2123741495}
   - {fileID: 1509654425}
-  slot2: {fileID: 0}
-  slot3: {fileID: 0}
   payAmnt: 55
 --- !u!1 &2111372846
 GameObject:
@@ -49838,6 +50078,7 @@ MonoBehaviour:
   - {fileID: 859927005}
   - {fileID: 2009554285}
   playerMoney: 100
+  moneyUI: {fileID: 0}
 --- !u!4 &5397317764026538249 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5463972267126253145, guid: aeb02bc3f7a8e3849b73dd22e19a4de8, type: 3}

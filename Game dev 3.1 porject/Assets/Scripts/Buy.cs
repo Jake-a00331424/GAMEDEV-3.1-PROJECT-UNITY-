@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class Buy : MonoBehaviour
 {
+    public AudioSource buySound;
     public TMP_Text todo;
     public GameObject player;
     public picked npc;
@@ -54,6 +55,7 @@ public class Buy : MonoBehaviour
                         slot.RemoveAmount(amountToRemove);
                         remaining -= amountToRemove;
                         invMan.playerMoney += payAmnt;
+                        buySound.Play();
                         bought = true;
                         npc.amIPicked = false;
                     }
